@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+/* ══════════════════════════════════════════════════════════
+   ARKO DESIGN TOKENS
+   ──────────────────────────────────────────────────────
+   Tokens GLOBAIS (cores fixas que não trocam com tema)
+═══════════════════════════════════════════════════════════ */
+:root {
+  /* Cores principais (legados) */
+  --arko-void:    #0a0a14;
+  --arko-carbon:  #1a1610;
+  --arko-dark:    #0d0d18;
+  --arko-darkbg:  #16141e;
+  --arko-arc:     #d0ff41;
+  --arko-ember:   #ff9900;
+  --arko-cream:   #f0ece0;
+  --arko-dust:    #c0b090;
+  --arko-muted:   #8a7a60;
+  --arko-border:  #d8d0bc;
+
+  /* Tipografia */
+  --font-display: 'Space Mono', monospace;
+  --font-serif:   'Playfair Display', serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Espaçamento */
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  16px;
+  --sp-lg:  24px;
+  --sp-xl:  32px;
+  --sp-2xl: 48px;
+
+  /* Transições */
+  --transition: none;
+}
+
+/* ══════════════════════════════════════════════════════════
+   THEME TOKENS — variáveis que MUDAM com o tema selecionado
+   Aplicadas via [data-theme] no <html>
+═══════════════════════════════════════════════════════════ */
+
+/* Default — verde-fósforo CRT (default) */
+:root,
+[data-theme="default"] {
+  --theme-accent:        #d0ff41;  /* primário (verde-arc) */
+  --theme-accent-soft:   rgba(208, 255, 65, 0.15);
+  --theme-accent-glow:   rgba(208, 255, 65, 0.35);
+
+  --theme-bg:            #f5f1e6;  /* fundo principal (creme papel) */
+  --theme-surface:       #fffcf2;  /* cards e elementos elevados */
+  --theme-surface-soft:  #faf7ee;
+  --theme-surface-dark:  #1a1610;  /* carbon */
+  --theme-surface-darker:#0a0a0a;  /* preto pro rail */
+
+  --theme-ink:           #1a1610;  /* texto principal escuro */
+  --theme-ink-soft:      rgba(26, 22, 16, 0.65);
+  --theme-ink-faint:     rgba(26, 22, 16, 0.35);
+
+  --theme-on-dark:       #d0ff41;  /* texto em superfície escura */
+  --theme-on-dark-soft:  rgba(208, 255, 65, 0.6);
+  --theme-on-dark-faint: rgba(208, 255, 65, 0.35);
+
+  --theme-divider:       rgba(26, 22, 16, 0.12);
+  --theme-divider-dark:  rgba(208, 255, 65, 0.15);
+}
+
+/* Y2K — rosa/lilás madrugada MSN 2am */
+[data-theme="y2k"] {
+  --theme-accent:        #ff44ff;  /* magenta vibrante */
+  --theme-accent-soft:   rgba(255, 68, 255, 0.15);
+  --theme-accent-glow:   rgba(255, 68, 255, 0.40);
+
+  --theme-bg:            #f4e8f3;  /* creme rosado */
+  --theme-surface:       #fdf4fc;
+  --theme-surface-soft:  #f9eef8;
+  --theme-surface-dark:  #1f0a1f;  /* roxo-preto */
+  --theme-surface-darker:#0f0510;
+
+  --theme-ink:           #2a1029;
+  --theme-ink-soft:      rgba(42, 16, 41, 0.65);
+  --theme-ink-faint:     rgba(42, 16, 41, 0.35);
+
+  --theme-on-dark:       #ff99ff;
+  --theme-on-dark-soft:  rgba(255, 153, 255, 0.6);
+  --theme-on-dark-faint: rgba(255, 153, 255, 0.35);
+
+  --theme-divider:       rgba(42, 16, 41, 0.12);
+  --theme-divider-dark:  rgba(255, 153, 255, 0.18);
+}
+
+/* Amber — terminal CRT âmbar vintage */
+[data-theme="amber"] {
+  --theme-accent:        #ff9900;
+  --theme-accent-soft:   rgba(255, 153, 0, 0.15);
+  --theme-accent-glow:   rgba(255, 153, 0, 0.35);
+
+  --theme-bg:            #f1e8d3;  /* bege amarelado */
+  --theme-surface:       #f9f1de;
+  --theme-surface-soft:  #f5edd6;
+  --theme-surface-dark:  #1d150a;  /* carbon âmbar-escuro */
+  --theme-surface-darker:#0d0905;
+
+  --theme-ink:           #2a1f0a;
+  --theme-ink-soft:      rgba(42, 31, 10, 0.65);
+  --theme-ink-faint:     rgba(42, 31, 10, 0.35);
+
+  --theme-on-dark:       #ffaa33;
+  --theme-on-dark-soft:  rgba(255, 170, 51, 0.6);
+  --theme-on-dark-faint: rgba(255, 170, 51, 0.35);
+
+  --theme-divider:       rgba(42, 31, 10, 0.12);
+  --theme-divider-dark:  rgba(255, 170, 51, 0.18);
+}
+
+/* Transição suave ao trocar tema */
+:root,
+:root * {
+  transition: background-color 0.25s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--arko-void);
+  color: var(--arko-cream);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--arko-void); }
+::-webkit-scrollbar-thumb { background: rgba(208,255,65,0.15); }
+::-webkit-scrollbar-thumb:hover { background: rgba(208,255,65,0.3); }
+
+/* ── ANIMAÇÕES ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flickerIn {
+  0%   { opacity: 0; }
+  10%  { opacity: 0.8; }
+  12%  { opacity: 0.2; }
+  14%  { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
